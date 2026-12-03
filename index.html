@@ -26,11 +26,11 @@
       position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .header-inner {
-      max-width: 780px; margin: 0 auto;
+      max-width: 820px; margin: 0 auto;
     }
     header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; }
     header p { margin: 0.25rem 0 0; font-size: 0.8rem; opacity: 0.92; }
-    .container { max-width: 780px; margin: 1rem auto; padding: 0 1rem 3rem; }
+    .container { max-width: 820px; margin: 1rem auto; padding: 0 1rem 3rem; }
     .tabs {
       display: flex; gap: 0.45rem; overflow-x: auto; margin-bottom: 1rem;
       padding-bottom: 0.35rem;
@@ -65,7 +65,7 @@
     h2 { margin-top: 0; font-size: 1.05rem; color: var(--primary); }
     h3 { margin: 1rem 0 0.5rem; font-size: 0.95rem; color: var(--text); }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
     .label-sub { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); margin-top: 0.1rem; }
     .check-item {
@@ -137,12 +137,13 @@
 </header>
 
 <div class="container">
-  <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('ga', this)">1. GA &amp; HPL</button>
-    <button class="tab-btn" onclick="openTab('efw', this)">2. TBJ (Hadlock)</button>
-    <button class="tab-btn" onclick="openTab('bishop', this)">3. Skor Bishop</button>
-    <button class="tab-btn" onclick="openTab('pe', this)">4. Risiko Preeklampsia</button>
-    <button class="tab-btn" onclick="openTab('mod6', this)">6. Adneksa &amp; KB</button>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-target="ga">1. GA &amp; HPL</button>
+    <button type="button" class="tab-btn" data-target="efw">2. TBJ (Hadlock)</button>
+    <button type="button" class="tab-btn" data-target="bishop">3. Skor Bishop</button>
+    <button type="button" class="tab-btn" data-target="pe">4. Risiko Preeklampsia</button>
+    <button type="button" class="tab-btn" data-target="igd">5. Triase &amp; Gawat IGD</button>
+    <button type="button" class="tab-btn" data-target="mod6">6. Adneksa &amp; KB</button>
   </div>
 
   <!-- MODUL 1: GA & HPL -->
@@ -163,8 +164,8 @@
       </div>
     </div>
     <div class="actions">
-      <button class="primary" onclick="hitungGA()">Hitung GA &amp; HPL</button>
-      <button class="secondary" onclick="resetForm('ga')">Reset</button>
+      <button type="button" class="primary" onclick="hitungGA()">Hitung GA &amp; HPL</button>
+      <button type="button" class="secondary" onclick="resetForm('ga')">Reset</button>
     </div>
     <div id="res-ga" class="result"></div>
     <div class="note">
@@ -207,8 +208,8 @@
       </div>
     </div>
     <div class="actions">
-      <button class="primary" onclick="hitungHadlock()">Hitung Taksiran Berat Janin</button>
-      <button class="secondary" onclick="resetForm('efw')">Reset</button>
+      <button type="button" class="primary" onclick="hitungHadlock()">Hitung Taksiran Berat Janin</button>
+      <button type="button" class="secondary" onclick="resetForm('efw')">Reset</button>
     </div>
     <div id="res-efw" class="result"></div>
     <div class="note">
@@ -265,8 +266,8 @@
       </div>
     </div>
     <div class="actions">
-      <button class="primary" onclick="hitungBishop()">Hitung Skor Bishop</button>
-      <button class="secondary" onclick="resetForm('bishop')">Reset</button>
+      <button type="button" class="primary" onclick="hitungBishop()">Hitung Skor Bishop</button>
+      <button type="button" class="secondary" onclick="resetForm('bishop')">Reset</button>
     </div>
     <div id="res-bishop" class="result"></div>
     <div class="note">
@@ -311,344 +312,81 @@
     <label class="check-item"><input type="checkbox" class="pe-mod" value="Faktor kerentanan sosiodemografis / akses layanan kesehatan" /> Faktor kerentanan sosiodemografis / hambatan akses layanan kesehatan (sesuai penekanan USPSTF 2021)</label>
 
     <div class="actions">
-      <button class="primary" onclick="evaluasiPE()">Evaluasi Stratifikasi Risiko &amp; Rekomendasi</button>
-      <button class="secondary" onclick="resetForm('pe')">Reset</button>
+      <button type="button" class="primary" onclick="evaluasiPE()">Evaluasi Stratifikasi Risiko &amp; Rekomendasi</button>
+      <button type="button" class="secondary" onclick="resetForm('pe')">Reset</button>
     </div>
     <div id="res-pe" class="result"></div>
     <div class="note">
       <strong>Referensi Ilmiah Utama:</strong>
       <ul class="ref-list">
-        <li><strong>USPSTF (2021):</strong> <em>Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: US Preventive Services Task Force Recommendation Statement.</em> JAMA. 2021;326(12):1186–1191. (Rekomendasi Tingkat B: aspirin dosis rendah 81 mg/hari setelah usia kehamilan 12 minggu pada pasien dengan &ge; 1 faktor risiko tinggi atau &ge; 2 faktor risiko sedang; juga dapat dipertimbangkan bila terdapat 1 faktor risiko sedang).</li>
-        <li><strong>ACOG (2020 / Practice Advisory 2021):</strong> <em>Gestational Hypertension and Preeclampsia: ACOG Practice Bulletin No. 222</em> &amp; <em>Low-Dose Aspirin Use for the Prevention of Preeclampsia and Related Morbidity and Mortality</em> (inisiasi aspirin 81 mg/hari direkomendasikan pada usia kehamilan 12–28 minggu, optimal sebelum 16 minggu, dan dilanjutkan setiap hari hingga persalinan).</li>
-        <li><strong>NICE (NG133, diperbarui):</strong> <em>Hypertension in pregnancy: diagnosis and management</em> (menggunakan regimen aspirin 75–150 mg/hari sejak usia kehamilan 12 minggu hingga kelahiran pada kelompok risiko tinggi atau &ge; 2 faktor risiko sedang).</li>
-        <li><strong>FIGO / FMF (Skrining Trimester I):</strong> Bila fasilitas memungkinkan, skrining kombinasi (faktor maternal + MAP + indeks pulsatilitas arteri uterina + PlGF) memiliki sensitivitas deteksi preeklampsia preterm lebih tinggi dibanding daftar faktor risiko saja.</li>
+        <li><strong>USPSTF (2021):</strong> <em>Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: US Preventive Services Task Force Recommendation Statement.</em> JAMA. 2021;326(12):1186–1191.</li>
+        <li><strong>ACOG (2020 / Practice Advisory 2021):</strong> <em>Gestational Hypertension and Preeclampsia: ACOG Practice Bulletin No. 222</em> &amp; <em>Low-Dose Aspirin Use for the Prevention of Preeclampsia</em>.</li>
+        <li><strong>NICE (NG133):</strong> <em>Hypertension in pregnancy: diagnosis and management</em>.</li>
       </ul>
     </div>
   </div>
 
-  <!-- MODUL 6: MASSA ADNEKSA & KELAYAKAN KONTRASEPSI -->
-  <div id="mod6" class="card">
-    <h2>6. Evaluasi Massa Adneksa &amp; Kelayakan Kontrasepsi</h2>
+  <!-- MODUL 5: TRIASE & KEGAWATDARURATAN IGD OBGYN -->
+  <div id="igd" class="card">
+    <span class="badge">Acuan Terbaru: MEOWS / Maternal Early Warning &bull; Shock Index (SI) &bull; Klasifikasi OASIS (Sultan) &bull; MAP &amp; Red Flags Hipertensi</span>
+    <h2>5. Triase &amp; Penilaian Cepat Kegawatdaruratan di IGD Obgyn</h2>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">Pilih sub-alat bantu sesuai kebutuhan pemeriksaan cepat di IGD:</p>
 
     <div class="subtabs">
-      <button class="subtab-btn active" onclick="openSubtab('sub-iota', this)">6A. Massa Adneksa (IOTA Simple Rules)</button>
-      <button class="subtab-btn" onclick="openSubtab('sub-mec', this)">6B. Kelayakan Kontrasepsi (Skrining MEC)</button>
+      <button type="button" class="subtab-btn active" data-subtarget="sub-meows">5A. MEOWS &amp; Tanda Bahaya</button>
+      <button type="button" class="subtab-btn" data-subtarget="sub-si">5B. Shock Index (Perdarahan)</button>
+      <button type="button" class="subtab-btn" data-subtarget="sub-oasis">5C. Robekan Perineum (OASIS)</button>
+      <button type="button" class="subtab-btn" data-subtarget="sub-map">5D. MAP &amp; Red Flag TD</button>
+      <button type="button" class="subtab-btn" data-subtarget="sub-triage">5E. Nyeri Pelvis / Perdarahan Awal</button>
     </div>
 
-    <!-- SUB-MODUL 6A: IOTA SIMPLE RULES -->
-    <div id="sub-iota" class="subpanel active">
-      <h3>Fitur Jinak (Benign — B-Rules)</h3>
-      <label class="check-item"><input type="checkbox" class="b-rule" value="B1: Kista unilokuler" /> <strong>B1:</strong> Kista unilokuler</label>
-      <label class="check-item"><input type="checkbox" class="b-rule" value="B2: Komponen padat terbesar < 7 mm" /> <strong>B2:</strong> Adanya komponen padat dengan diameter terbesar &lt; 7 mm</label>
-      <label class="check-item"><input type="checkbox" class="b-rule" value="B3: Bayangan akustik (acoustic shadows)" /> <strong>B3:</strong> Adanya bayangan akustik (<em>acoustic shadows</em>)</label>
-      <label class="check-item"><input type="checkbox" class="b-rule" value="B4: Kista multilokuler berpermukaan halus, diameter < 10 cm" /> <strong>B4:</strong> Tumor multilokuler berpermukaan halus dengan diameter terbesar &lt; 10 cm</label>
-      <label class="check-item"><input type="checkbox" class="b-rule" value="B5: Tanpa aliran darah (Color Score 1)" /> <strong>B5:</strong> Tidak ada aliran darah pada pemeriksaan Doppler (<em>Color score</em> 1)</label>
-
-      <h3>Fitur Ganas (Malignant — M-Rules)</h3>
-      <label class="check-item"><input type="checkbox" class="m-rule" value="M1: Tumor padat ireguler" /> <strong>M1:</strong> Tumor padat ireguler</label>
-      <label class="check-item"><input type="checkbox" class="m-rule" value="M2: Asites" /> <strong>M2:</strong> Adanya asites</label>
-      <label class="check-item"><input type="checkbox" class="m-rule" value="M3: ≥ 4 proyeksi papiler" /> <strong>M3:</strong> Minimal 4 proyeksi papiler</label>
-      <label class="check-item"><input type="checkbox" class="m-rule" value="M4: Tumor multilokuler padat ireguler, diameter ≥ 10 cm" /> <strong>M4:</strong> Tumor padat multilokuler ireguler dengan diameter terbesar &ge; 10 cm</label>
-      <label class="check-item"><input type="checkbox" class="m-rule" value="M5: Aliran darah sangat kuat (Color Score 4)" /> <strong>M5:</strong> Aliran darah sangat kuat (<em>Color score</em> 4)</label>
-
-      <div class="actions">
-        <button class="primary" onclick="evaluasiIOTA()">Evaluasi IOTA Simple Rules</button>
-        <button class="secondary" onclick="resetSubpanel('sub-iota', 'res-iota')">Reset</button>
+    <!-- 5A: MEOWS -->
+    <div id="sub-meows" class="subpanel active">
+      <h3>5A. Deteksi Dini Perburukan Maternal (MEOWS)</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">Masukkan tanda vital pasien hamil atau pascapersalinan (&lt; 6 minggu) untuk mendeteksi sinyal perburukan dini:</p>
+      <div class="grid">
+        <div>
+          <label for="meowsSbp">Tekanan Darah Sistolik (mmHg)</label>
+          <input type="number" id="meowsSbp" placeholder="contoh: 118" />
+        </div>
+        <div>
+          <label for="meowsDbp">Tekanan Darah Diastolik (mmHg)</label>
+          <input type="number" id="meowsDbp" placeholder="contoh: 76" />
+        </div>
+        <div>
+          <label for="meowsHr">Denyut Nadi / HR (kali/menit)</label>
+          <input type="number" id="meowsHr" placeholder="contoh: 88" />
+        </div>
+        <div>
+          <label for="meowsRr">Frekuensi Napas / RR (kali/menit)</label>
+          <input type="number" id="meowsRr" placeholder="contoh: 18" />
+        </div>
+        <div>
+          <label for="meowsSpo2">Saturasi Oksigen / SpO2 (%)</label>
+          <input type="number" id="meowsSpo2" placeholder="contoh: 98" />
+        </div>
+        <div>
+          <label for="meowsTemp">Suhu Tubuh (&deg;C)</label>
+          <input type="number" id="meowsTemp" step="0.1" placeholder="contoh: 36.8" />
+        </div>
+        <div>
+          <label for="meowsAvpu">Kesadaran (AVPU)</label>
+          <select id="meowsAvpu">
+            <option value="A">Alert (Sadar penuh)</option>
+            <option value="V">Voice (Respon terhadap suara)</option>
+            <option value="P">Pain (Respon terhadap nyeri)</option>
+            <option value="U">Unresponsive (Tidak merespons)</option>
+          </select>
+        </div>
+        <div>
+          <label for="meowsUop">Produksi Urin (mL/jam) — Opsional</label>
+          <input type="number" id="meowsUop" placeholder="contoh: 45" />
+        </div>
       </div>
-      <div id="res-iota" class="result"></div>
-      <div class="note">
-        Acuan: IOTA (<em>International Ovarian Tumor Analysis</em>) Simple Rules. Bila hasil <em>inconclusive</em> atau tidak ada aturan terpenuhi, lanjutkan evaluasi ahli/USG lanjutan (seperti O-RADS / penilaian subjektif ahli).
-      </div>
-    </div>
 
-    <!-- SUB-MODUL 6B: SKRINING KELAYAKAN KONTRASEPSI (WHO MEC) -->
-    <div id="sub-mec" class="subpanel">
-      <h3>Centang Kondisi Klinis yang Ditemukan pada Pasien</h3>
-      <label class="check-item"><input type="checkbox" class="mec-cond" data-coc="4" data-pop="2" data-imp="2" data-iud="2" /> Hipertensi berat (TD sistolik &ge; 160 mmHg atau diastolik &ge; 100 mmHg) / hipertensi dengan penyakit vaskular</label>
-      <label class="check-item"><input type="checkbox" class="mec-cond" data-coc="4" data-pop="2" data-imp="2" data-iud="1" /> Riwayat tromboemboli vena (DVT / emboli paru) akut atau riwayat VTE sebelumnya (tanpa antikoagulan)</label>
-      <label class="check-item"><input type="checkbox" class="mec-cond" data-coc="4" data-pop="2" data-imp="2" data-iud="2" /> Nyeri kepala migrain dengan aura (pada usia berapapun)</label>
-      <label class="check-item"><input type="checkbox" class="mec-cond" data-coc="4" data-pop="1" data-imp="1" data-iud="1" /> Perokok usia &ge; 35 tahun dengan konsumsi &ge; 15 batang/hari</label>
-      <label class="check-item"><input type="checkbox" class="mec-cond" data-coc="3" data-pop="2" data-imp="2" data-iud="2" /> Menyusui eksklusif/sebagian &lt; 6 minggu pascapersalinan</label>
-      <label class="check-item"><input type="checkbox" class="mec-cond" data-coc="1" data-pop="1" data-imp="1" data-iud="4" /> Perdarahan pervaginam tak terjelaskan (sebelum evaluasi awal) atau sepsis puerperalis / servisitis purulen akut</label>
-
-      <div class="actions">
-        <button class="primary" onclick="evaluasiMEC()">Cek Kelayakan Awal</button>
-        <button class="secondary" onclick="resetSubpanel('sub-mec', 'res-mec')">Reset</button>
-      </div>
-      <div id="res-mec" class="result"></div>
-      <div class="note">
-        Keterangan kategori WHO MEC (ringkasan): <strong>1</strong> = dapat digunakan; <strong>2</strong> = keuntungan umumnya melebihi risiko; <strong>3</strong> = risiko umumnya melebihi keuntungan; <strong>4</strong> = tidak boleh digunakan. Selalu verifikasi kondisi spesifik dan interaksi obat pada tabel WHO MEC lengkap.
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  document.getElementById('tglPeriksa').valueAsDate = new Date();
-
-  function openTab(id, btn) {
-    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  function openSubtab(id, btn) {
-    const parent = btn.closest('.card');
-    parent.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
-    parent.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  function resetForm(cardId) {
-    const card = document.getElementById(cardId);
-    card.querySelectorAll('input[type="number"], input[type="date"]').forEach(inp => {
-      if (inp.id === 'siklus') inp.value = 28;
-      else if (inp.id === 'tglPeriksa') inp.valueAsDate = new Date();
-      else inp.value = '';
-    });
-    card.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-    card.querySelectorAll('select').forEach(sel => sel.selectedIndex = 0);
-    card.querySelectorAll('.result').forEach(res => {
-      res.className = 'result';
-      res.innerHTML = '';
-    });
-  }
-
-  function resetSubpanel(subId, resId) {
-    const panel = document.getElementById(subId);
-    panel.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-    const res = document.getElementById(resId);
-    res.className = 'result';
-    res.innerHTML = '';
-  }
-
-  function hitungGA() {
-    const hphtVal = document.getElementById('hpht').value;
-    const periksaVal = document.getElementById('tglPeriksa').value;
-    const siklus = parseInt(document.getElementById('siklus').value, 10) || 28;
-    const res = document.getElementById('res-ga');
-
-    if (!hphtVal || !periksaVal) {
-      res.className = 'result show warn';
-      res.innerHTML = 'Mohon isi tanggal HPHT dan tanggal pemeriksaan.';
-      return;
-    }
-
-    const hpht = new Date(hphtVal + 'T00:00:00');
-    const periksa = new Date(periksaVal + 'T00:00:00');
-    const koreksiSiklus = siklus - 28;
-
-    const hpl = new Date(hpht);
-    hpl.setDate(hpl.getDate() + 280 + koreksiSiklus);
-
-    const selisihHari = Math.floor((periksa - hpht) / (1000 * 60 * 60 * 24)) - koreksiSiklus;
-    if (selisihHari < 0) {
-      res.className = 'result show warn';
-      res.innerHTML = 'Tanggal pemeriksaan berada sebelum HPHT terkoreksi.';
-      return;
-    }
-
-    const minggu = Math.floor(selisihHari / 7);
-    const hari = selisihHari % 7;
-    const opsiTanggal = { day: 'numeric', month: 'long', year: 'numeric' };
-
-    res.className = 'result show';
-    res.innerHTML = `
-      <div>Usia Kehamilan (GA): <strong>${minggu} minggu ${hari} hari</strong></div>
-      <div>Taksiran Persalinan (HPL): <strong>${hpl.toLocaleDateString('id-ID', opsiTanggal)}</strong></div>
-    `;
-  }
-
-  function hitungHadlock() {
-    const bpd = parseFloat(document.getElementById('bpd').value);
-    const hc = parseFloat(document.getElementById('hc').value);
-    const ac = parseFloat(document.getElementById('ac').value);
-    const fl = parseFloat(document.getElementById('fl').value);
-    const res = document.getElementById('res-efw');
-
-    if ([bpd, hc, ac, fl].some(v => isNaN(v) || v <= 0)) {
-      res.className = 'result show warn';
-      res.innerHTML = 'Mohon masukkan semua parameter (Diameter Kepala/BPD, Lingkar Kepala/HC, Lingkar Perut/AC, dan Panjang Tulang Paha/FL) dalam satuan cm.';
-      return;
-    }
-
-    const log10EFW = 1.3596
-      - (0.00386 * ac * fl)
-      + (0.0064 * hc)
-      + (0.00061 * bpd * ac)
-      + (0.0424 * ac)
-      + (0.174 * fl);
-
-    const efw = Math.pow(10, log10EFW);
-    const batasBawah = efw * 0.85;
-    const batasAtas = efw * 1.15;
-
-    res.className = 'result show';
-    res.innerHTML = `
-      <div>Taksiran Berat Janin (TBJ): <strong>${Math.round(efw)} gram</strong></div>
-      <div style="font-size:0.88rem; margin-top:0.25rem;">Rentang variasi klinis (&plusmn;15%): ${Math.round(batasBawah)} – ${Math.round(batasAtas)} gram</div>
-    `;
-  }
-
-  function hitungBishop() {
-    const skor = ['dilatasi', 'effacement', 'station', 'konsistensi', 'posisi']
-      .reduce((total, id) => total + parseInt(document.getElementById(id).value, 10), 0);
-
-    const kategori = skor >= 8
-      ? 'Serviks matang (favorable untuk induksi)'
-      : skor >= 6
-        ? 'Cukup matang (pertimbangkan protokol induksi/pematangan)'
-        : 'Belum matang (unfavorable — pertimbangkan pematangan serviks)';
-
-    const res = document.getElementById('res-bishop');
-    res.className = 'result show';
-    res.innerHTML = `
-      <div>Total Skor Bishop: <strong>${skor} / 13</strong></div>
-      <div style="font-size:0.9rem; margin-top:0.25rem;">${kategori}</div>
-    `;
-  }
-
-  function evaluasiPE() {
-    const high = Array.from(document.querySelectorAll('.pe-high:checked')).map(el => el.value);
-    const mod = Array.from(document.querySelectorAll('.pe-mod:checked')).map(el => el.value);
-    const gaWeek = parseInt(document.getElementById('peGaWeek').value, 10);
-    const hasContra = document.getElementById('peContraindication').value === 'yes';
-    const res = document.getElementById('res-pe');
-
-    let timingNote = '';
-    if (!isNaN(gaWeek)) {
-      if (gaWeek < 12) {
-        timingNote = `<div style="font-size:0.86rem; margin-top:0.35rem;"><strong>Catatan Usia Kehamilan (${gaWeek} minggu):</strong> Jadwalkan inisiasi aspirin dosis rendah segera setelah melewati 12 minggu (jendela optimal: <strong>12–16 minggu</strong>).</div>`;
-      } else if (gaWeek <= 16) {
-        timingNote = `<div style="font-size:0.86rem; margin-top:0.35rem;"><strong>Catatan Usia Kehamilan (${gaWeek} minggu):</strong> Berada dalam jendela waktu inisiasi optimal (12–16 minggu).</div>`;
-      } else if (gaWeek <= 28) {
-        timingNote = `<div style="font-size:0.86rem; margin-top:0.35rem;"><strong>Catatan Usia Kehamilan (${gaWeek} minggu):</strong> Masih dalam jendela inisiasi pedoman ACOG/USPSTF (12–28 minggu), dapat segera dimulai bila terindikasi.</div>`;
-      } else {
-        timingNote = `<div style="font-size:0.86rem; margin-top:0.35rem;"><strong>Catatan Usia Kehamilan (${gaWeek} minggu):</strong> Sudah melewati jendela inisiasi standar (&gt; 28 minggu); fokus pada pemantauan klinis ketat tekanan darah, gejala, dan kesejahteraan janin.</div>`;
-      }
-    }
-
-    const contraNote = hasContra
-      ? `<div style="font-size:0.88rem; margin-top:0.35rem; color:#991b1b;"><strong>Peringatan Kontraindikasi:</strong> Pasien ditandai memiliki kontraindikasi aspirin — <strong>jangan berikan aspirin</strong>; fokus pada surveilans antenatal intensif dan manajemen faktor risiko.</div>`
-      : `<div style="font-size:0.88rem; margin-top:0.35rem;"><strong>Regimen Acuan:</strong> Aspirin dosis rendah harian (81 mg/hari menurut ACOG/USPSTF, atau 75–150 mg/hari menurut NICE/protokol lokal) dimulai usia kehamilan 12–28 minggu (optimal &lt; 16 minggu) hingga persalinan.</div>`;
-
-    const allFactors = [...high, ...mod];
-    const factorListHtml = allFactors.length
-      ? `<div style="font-size:0.86rem; margin-top:0.3rem;"><strong>Faktor teridentifikasi:</strong> ${allFactors.join('; ')}</div>`
-      : '';
-
-    if (high.length >= 1) {
-      res.className = 'result show danger';
-      res.innerHTML = `
-        <div><strong>Stratifikasi: Risiko Tinggi Preeklampsia (${high.length} risiko tinggi, ${mod.length} risiko sedang)</strong></div>
-        ${factorListHtml}
-        <div style="font-size:0.9rem; margin-top:0.35rem;"><strong>Status Rekomendasi (ACOG / USPSTF / NICE):</strong> <u>Direkomendasikan kuat</u> pemberian profilaksis aspirin dosis rendah.</div>
-        ${contraNote}
-        ${timingNote}
-      `;
-    } else if (mod.length >= 2) {
-      res.className = 'result show warn';
-      res.innerHTML = `
-        <div><strong>Stratifikasi: Risiko Meningkat — &ge; 2 Faktor Risiko Sedang (${mod.length} faktor)</strong></div>
-        ${factorListHtml}
-        <div style="font-size:0.9rem; margin-top:0.35rem;"><strong>Status Rekomendasi (ACOG / USPSTF / NICE):</strong> <u>Direkomendasikan</u> pemberian profilaksis aspirin dosis rendah.</div>
-        ${contraNote}
-        ${timingNote}
-      `;
-    } else if (mod.length === 1) {
-      res.className = 'result show warn';
-      res.innerHTML = `
-        <div><strong>Stratifikasi: 1 Faktor Risiko Sedang (0 Faktor Risiko Tinggi)</strong></div>
-        ${factorListHtml}
-        <div style="font-size:0.9rem; margin-top:0.35rem;"><strong>Status Rekomendasi (USPSTF 2021 / ACOG):</strong> Dapat <u>dipertimbangkan</u> pemberian profilaksis aspirin dosis rendah berdasarkan penilaian klinis individual dan preferensi pasien setelah diskusi manfaat-risiko.</div>
-        ${contraNote}
-        ${timingNote}
-      `;
-    } else {
-      res.className = 'result show';
-      res.innerHTML = `
-        <div><strong>Stratifikasi: Risiko Dasar / Rendah (0 Faktor Risiko Teridentifikasi)</strong></div>
-        <div style="font-size:0.88rem; margin-top:0.3rem;">Tidak direkomendasikan profilaksis aspirin rutin. Lanjutkan asuhan antenatal standar, edukasi tanda bahaya preeklampsia, serta pengukuran tekanan darah di setiap kunjungan.</div>
-      `;
-    }
-  }
-
-  function evaluasiIOTA() {
-    const bChecked = Array.from(document.querySelectorAll('.b-rule:checked')).map(el => el.value);
-    const mChecked = Array.from(document.querySelectorAll('.m-rule:checked')).map(el => el.value);
-    const res = document.getElementById('res-iota');
-
-    let status = '';
-    let saran = '';
-    let cssClass = 'result show';
-
-    if (bChecked.length > 0 && mChecked.length === 0) {
-      status = `<strong>Klasifikasi: Benign / Jinak (${bChecked.length} fitur B-rule)</strong>`;
-      saran = 'Hanya fitur jinak yang ditemukan. Pertimbangkan tatalaksana konservatif/sesuai indikasi klinis dan pantauan sesuai pedoman.';
-    } else if (mChecked.length > 0 && bChecked.length === 0) {
-      status = `<strong>Klasifikasi: Malignant / Curiga Ganas (${mChecked.length} fitur M-rule)</strong>`;
-      saran = 'Hanya fitur ganas yang ditemukan. Disarankan evaluasi lanjutan dan rujukan ke layanan/spesialis onkologi ginekologi.';
-      cssClass = 'result show danger';
-    } else if (bChecked.length > 0 && mChecked.length > 0) {
-      status = '<strong>Klasifikasi: Inconclusive (Fitur B &amp; M sama-sama muncul)</strong>';
-      saran = 'Simple rules tidak dapat menyimpulkan secara tegas. Perlu penilaian lanjutan oleh pemeriksa berpengalaman atau sistem stratifikasi tambahan.';
-      cssClass = 'result show warn';
-    } else {
-      status = '<strong>Klasifikasi: Inconclusive (Tidak ada fitur B maupun M terpenuhi)</strong>';
-      saran = 'Tidak ada kriteria B1–B5 atau M1–M5 yang terpenuhi. Evaluasi klinis dan pencitraan lanjutan diperlukan.';
-      cssClass = 'result show warn';
-    }
-
-    const detail = [...bChecked, ...mChecked].length
-      ? `<div style="font-size:0.85rem; margin-top:0.35rem;">Fitur terpilih: ${[...bChecked, ...mChecked].join('; ')}</div>`
-      : '';
-
-    res.className = cssClass;
-    res.innerHTML = `<div>${status}</div>${detail}<div style="font-size:0.9rem; margin-top:0.35rem;">${saran}</div>`;
-  }
-
-  function evaluasiMEC() {
-    const checked = Array.from(document.querySelectorAll('.mec-cond:checked'));
-    const res = document.getElementById('res-mec');
-
-    const maxCat = (attr) => {
-      if (checked.length === 0) return 1;
-      return Math.max(...checked.map(el => parseInt(el.dataset[attr], 10)));
-    };
-
-    const labelCat = (c) => {
-      if (c === 4) return 'Kategori 4 (Hindari / Tidak boleh)';
-      if (c === 3) return 'Kategori 3 (Umumnya tidak disarankan)';
-      if (c === 2) return 'Kategori 2 (Keuntungan > Risiko)';
-      return 'Kategori 1 (Dapat digunakan)';
-    };
-
-    const coc = maxCat('coc');
-    const pop = maxCat('pop');
-    const imp = maxCat('imp');
-    const iud = maxCat('iud');
-
-    const adaKategori4 = [coc, pop, imp, iud].includes(4);
-    res.className = adaKategori4 ? 'result show warn' : 'result show';
-
-    const ringkasanKondisi = checked.length
-      ? `Kondisi dicentang (${checked.length}): ${checked.map(el => el.parentElement.textContent.trim()).join(' | ')}`
-      : 'Tidak ada kondisi risiko tinggi/khusus yang dicentang pada skrining cepat ini.';
-
-    res.innerHTML = `
-      <div><strong>Ringkasan Kategori Tertinggi pada Kondisi Terpilih</strong></div>
-      <div style="font-size:0.84rem; margin-top:0.25rem; color:#334155;">${ringkasanKondisi}</div>
-      <div class="mec-grid">
-        <div class="mec-box"><strong>Pil Kombinasi (COC)</strong><br/>${labelCat(coc)}</div>
-        <div class="mec-box"><strong>Pil Progestin (POP)</strong><br/>${labelCat(pop)}</div>
-        <div class="mec-box"><strong>Implan / DMPA</strong><br/>${labelCat(imp)}</div>
-        <div class="mec-box"><strong>IUD (AKDR)</strong><br/>${labelCat(iud)}</div>
-      </div>
-    `;
-  }
-</script>
-
-</body>
-</html>
+      <h3>Tanda Bahaya / Keluhan Tambahan</h3>
+      <label class="check-item"><input type="checkbox" class="meows-flag" value="Nyeri kepala hebat menetap atau gangguan penglihatan (pandangan kabur / bintik)" /> Nyeri kepala hebat menetap atau gangguan penglihatan (pandangan kabur / skotoma)</label>
+      <label class="check-item"><input type="checkbox" class="meows-flag" value="Nyeri ulu hati / kuadran kanan atas atau mual muntah berat" /> Nyeri ulu hati / nyeri kuadran kanan atas abdomen</label>
+      <label class="check-item"><input type="checkbox" class="meows-flag" value="Sesak napas atau nyeri dada" /> Sesak napas atau nyeri dada</label>
+      <label class="check-item"><input type="checkbox" class="meows-flag" value="Perdarahan pervaginam banyak atau gumpalan darah" /> Perdarahan pervaginam banyak / tidak wajar</label>
+      <label class="check-item"><input t
